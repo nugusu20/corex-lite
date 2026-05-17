@@ -1,0 +1,6 @@
+---
+- name: Configure corex-lite VMs
+  hosts: all
+  become: true
+  roles:
+    - docker
