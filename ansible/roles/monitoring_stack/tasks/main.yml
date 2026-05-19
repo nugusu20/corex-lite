@@ -1,0 +1,21 @@
+---
+- name: Create monitoring stack directory
+  ansible.builtin.file:
+    path: /opt/corex-lite/monitoring
+    state: directory
+    owner: vagrant
+    group: vagrant
+    mode: '0755'
+
+- name: Copy monitoring stack files
+  ansible.builtin.copy:
+    src: ../../../../monitoring/
+    dest: /opt/corex-lite/monitoring/
+    owner: vagrant
+    group: vagrant
+    mode: preserve
+
+- name: Start Prometheus and Grafana with Docker Compose
+  community.docker.docker_compose_v2:
+    project_src: /opt/corex-lite/monitoring
+    state: present

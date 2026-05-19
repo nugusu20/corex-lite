@@ -1,7 +1,13 @@
 ---
-- name: Configure corex-lite VMs
+- name: Configure all corex-lite VMs
   hosts: all
   become: true
   roles:
     - docker
     - node_exporter
+
+- name: Deploy monitoring stack
+  hosts: monitoring_servers
+  become: true
+  roles:
+    - monitoring_stack
