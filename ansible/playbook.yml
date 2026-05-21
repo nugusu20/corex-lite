@@ -5,6 +5,7 @@
   roles:
     - docker
     - node_exporter
+    - ufw_firewall
 
 - name: Deploy monitoring stack
   hosts: monitoring_servers
