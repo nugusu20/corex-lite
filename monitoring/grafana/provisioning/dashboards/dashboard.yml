@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: CoreX Lite Dashboards
+    orgId: 1
+    folder: CoreX Lite
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
