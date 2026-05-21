@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    name: Validate project configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yamllint ansible docker-compose-v2
+          ansible-galaxy collection install community.general community.docker
+
+      - name: Validate YAML files
+        run: |
+          yamllint -d relaxed \
+            .github/workflows/ci.yml \
+            ansible/playbook.yml \
+            monitoring/docker-compose.yml \
+            monitoring/prometheus/prometheus.yml
+
+      - name: Validate Ansible playbook syntax
+        run: |
+          ansible-playbook -i inventory.ini ansible/playbook.yml --syntax-check
+
+      - name: Validate Docker Compose file
+        run: |
+          docker compose -f monitoring/docker-compose.yml config
