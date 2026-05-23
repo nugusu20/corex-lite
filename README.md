@@ -55,7 +55,7 @@ Detailed architecture documentation is available here: [docs/architecture.md](do
 
 **High-level flow:**
 
-````text
+```text
 Vagrant creates 3 Ubuntu VMs
         │
         ▼
@@ -72,7 +72,7 @@ Prometheus scrapes metrics from all VMs
         │
         ▼
 Grafana displays the metrics in a dashboard
-```text
+```
 
 ---
 
@@ -121,7 +121,7 @@ corex-lite/
 │   └── workflows/
 │       └── ci.yml
 └── README.md
-```text
+```
 
 ---
 
@@ -146,7 +146,7 @@ Ansible is executed from WSL Ubuntu.
 cd "$env:USERPROFILE\Desktop\corex-lite"
 vagrant up
 vagrant status
-```text
+```
 
 Expected result:
 
@@ -154,26 +154,26 @@ Expected result:
 monitoring   running
 worker1      running
 worker2      running
-```text
+```
 
 **Enter WSL:**
 
 ```bash
 wsl
 cd /mnt/c/Users/akalo-akalo/Desktop/corex-lite
-```text
+```
 
 **Verify Ansible connectivity:**
 
 ```bash
 ansible all -i inventory.ini -m ping
-```text
+```
 
 **Apply the Ansible configuration:**
 
 ```bash
 ansible-playbook -i inventory.ini ansible/playbook.yml
-```text
+```
 
 ---
 
@@ -190,13 +190,13 @@ ansible-playbook -i inventory.ini ansible/playbook.yml
 ```text
 Username: admin
 Password: admin
-```text
+```
 
 **Provisioned dashboard:**
 
 ```text
 CoreX Lite - Linux Nodes Overview
-```text
+```
 
 ---
 
@@ -208,37 +208,37 @@ The following checks were used to verify the project.
 
 ```bash
 ansible all -i inventory.ini -m ping
-```text
+```
 
 **Check Docker:**
 
 ```bash
 ansible all -i inventory.ini -m shell -a "docker --version && docker compose version && systemctl is-active docker"
-```text
+```
 
 **Check Node Exporter:**
 
 ```bash
 ansible all -i inventory.ini -m shell -a "systemctl is-active node_exporter && ss -tuln | grep 9100"
-```text
+```
 
 **Check Prometheus targets:**
 
 ```bash
 ansible monitoring -i inventory.ini -m shell -a "curl -s http://localhost:9090/api/v1/targets | grep -o '\"health\":\"[^\"]*\"' | sort | uniq -c"
-```text
+```
 
 Expected result:
 
 ```text
 3 "health":"up"
-```text
+```
 
 **Check Grafana dashboard provisioning:**
 
 ```bash
 ansible monitoring -i inventory.ini -m shell -a "curl -s -u admin:admin http://localhost:3000/api/search | grep -o 'CoreX Lite - Linux Nodes Overview'"
-```text
+```
 
 ---
 
@@ -268,7 +268,7 @@ This means Prometheus can scrape metrics from the workers, while other incoming 
 
 ```bash
 ansible all -i inventory.ini -m shell -a "sudo ufw status verbose"
-```text
+```
 
 ---
 
@@ -306,14 +306,14 @@ If the monitoring VM is running but unreachable from Ansible, reload it:
 
 ```bash
 vagrant reload monitoring
-```text
+```
 
 Then verify connectivity again:
 
 ```bash
 ping -c 5 192.168.56.10
 ansible monitoring -i inventory.ini -m ping
-```text
+```
 
 ### Prometheus target is DOWN
 
@@ -325,7 +325,7 @@ ss -tuln | grep 9100
 curl http://localhost:9100/metrics
 curl http://192.168.56.11:9100/metrics
 sudo ufw status verbose
-```text
+```
 
 ---
 
@@ -360,4 +360,4 @@ CoreX-Lite is a local infrastructure monitoring lab.
 It uses Vagrant and VirtualBox to create three Ubuntu VMs. Ansible configures the servers over SSH. Docker Compose runs Prometheus and Grafana on the monitoring VM. Node Exporter exposes Linux metrics on all VMs. Prometheus scrapes those metrics, and Grafana displays CPU, memory, and disk usage in a provisioned dashboard.
 
 The project focuses on practical DevOps fundamentals: Linux, networking, automation, containers, monitoring, firewalling, troubleshooting, Git workflow, and CI validation.
-````
+```
