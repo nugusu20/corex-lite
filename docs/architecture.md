@@ -12,6 +12,12 @@ The lab runs on a Windows host using Vagrant and VirtualBox. Ansible is executed
 
 ## High-Level Architecture
 
+## Architecture Diagram
+
+![CoreX-Lite Architecture - Part 1](images/architecture-diagram.png)
+
+![CoreX-Lite Architecture - Part 2](images/architecture-diagram-1.png)
+
 <pre>
 Windows Host
 |
@@ -34,11 +40,11 @@ Windows Host
 
 ## Virtual Machines
 
-| VM | IP Address | Role | Services |
-|---|---|---|---|
+| VM         | IP Address    | Role              | Services                                        |
+| ---------- | ------------- | ----------------- | ----------------------------------------------- |
 | monitoring | 192.168.56.10 | Monitoring server | Docker, Prometheus, Grafana, Node Exporter, UFW |
-| worker1 | 192.168.56.11 | Worker node | Docker, Node Exporter, UFW |
-| worker2 | 192.168.56.12 | Worker node | Docker, Node Exporter, UFW |
+| worker1    | 192.168.56.11 | Worker node       | Docker, Node Exporter, UFW                      |
+| worker2    | 192.168.56.12 | Worker node       | Docker, Node Exporter, UFW                      |
 
 ---
 
@@ -116,12 +122,12 @@ UFW firewall rules restrict access to required ports
 
 ## Network and Ports
 
-| Service | Host | Port | Purpose |
-|---|---|---:|---|
-| SSH | all VMs | 22 | Ansible and administration |
-| Prometheus | monitoring | 9090 | Prometheus UI and API |
-| Grafana | monitoring | 3000 | Dashboard UI |
-| Node Exporter | all VMs | 9100 | Linux metrics endpoint |
+| Service       | Host       | Port | Purpose                    |
+| ------------- | ---------- | ---: | -------------------------- |
+| SSH           | all VMs    |   22 | Ansible and administration |
+| Prometheus    | monitoring | 9090 | Prometheus UI and API      |
+| Grafana       | monitoring | 3000 | Dashboard UI               |
+| Node Exporter | all VMs    | 9100 | Linux metrics endpoint     |
 
 ---
 
@@ -131,11 +137,11 @@ UFW firewall rules restrict access to required ports
 
 Allowed incoming traffic:
 
-| Port | Source | Purpose |
-|---:|---|---|
-| 22/tcp | Anywhere | SSH |
-| 3000/tcp | Anywhere | Grafana UI |
-| 9090/tcp | Anywhere | Prometheus UI/API |
+|     Port | Source   | Purpose               |
+| -------: | -------- | --------------------- |
+|   22/tcp | Anywhere | SSH                   |
+| 3000/tcp | Anywhere | Grafana UI            |
+| 9090/tcp | Anywhere | Prometheus UI/API     |
 | 9100/tcp | Anywhere | Node Exporter metrics |
 
 Default policy:
@@ -147,9 +153,9 @@ Default policy:
 
 Allowed incoming traffic:
 
-| Port | Source | Purpose |
-|---:|---|---|
-| 22/tcp | Anywhere | SSH |
+|     Port | Source        | Purpose                                        |
+| -------: | ------------- | ---------------------------------------------- |
+|   22/tcp | Anywhere      | SSH                                            |
 | 9100/tcp | 192.168.56.10 | Node Exporter metrics, only from monitoring VM |
 
 Default policy:
@@ -163,14 +169,14 @@ This means Prometheus on the monitoring VM can scrape worker metrics, but other 
 
 ## Ansible Structure
 
-| Path | Purpose |
-|---|---|
-| inventory.ini | Defines VM IPs, SSH user, and SSH keys |
-| ansible/playbook.yml | Main Ansible playbook |
-| ansible/roles/docker | Installs Docker and Docker Compose plugin |
-| ansible/roles/node_exporter | Installs and runs Node Exporter |
-| ansible/roles/monitoring_stack | Deploys Prometheus and Grafana |
-| ansible/roles/ufw_firewall | Configures UFW firewall rules |
+| Path                           | Purpose                                   |
+| ------------------------------ | ----------------------------------------- |
+| inventory.ini                  | Defines VM IPs, SSH user, and SSH keys    |
+| ansible/playbook.yml           | Main Ansible playbook                     |
+| ansible/roles/docker           | Installs Docker and Docker Compose plugin |
+| ansible/roles/node_exporter    | Installs and runs Node Exporter           |
+| ansible/roles/monitoring_stack | Deploys Prometheus and Grafana            |
+| ansible/roles/ufw_firewall     | Configures UFW firewall rules             |
 
 ---
 
@@ -178,19 +184,19 @@ This means Prometheus on the monitoring VM can scrape worker metrics, but other 
 
 Prometheus and Grafana run on the monitoring VM using Docker Compose.
 
-| Component | Role |
-|---|---|
-| Prometheus | Scrapes metrics from Node Exporter targets |
-| Grafana | Displays dashboards based on Prometheus data |
+| Component     | Role                                                 |
+| ------------- | ---------------------------------------------------- |
+| Prometheus    | Scrapes metrics from Node Exporter targets           |
+| Grafana       | Displays dashboards based on Prometheus data         |
 | Node Exporter | Exposes Linux CPU, memory, disk, and network metrics |
 
 Prometheus scrape targets:
 
-| Target | Description |
-|---|---|
+| Target             | Description              |
+| ------------------ | ------------------------ |
 | 192.168.56.10:9100 | monitoring Node Exporter |
-| 192.168.56.11:9100 | worker1 Node Exporter |
-| 192.168.56.12:9100 | worker2 Node Exporter |
+| 192.168.56.11:9100 | worker1 Node Exporter    |
+| 192.168.56.12:9100 | worker2 Node Exporter    |
 
 ---
 
@@ -198,11 +204,11 @@ Prometheus scrape targets:
 
 Grafana is provisioned automatically.
 
-| File | Purpose |
-|---|---|
-| monitoring/grafana/provisioning/datasources/prometheus.yml | Adds Prometheus as a Grafana datasource |
-| monitoring/grafana/provisioning/dashboards/dashboard.yml | Tells Grafana where to load dashboards from |
-| monitoring/grafana/dashboards/node-dashboard.json | Dashboard for CPU, memory, and disk usage |
+| File                                                       | Purpose                                     |
+| ---------------------------------------------------------- | ------------------------------------------- |
+| monitoring/grafana/provisioning/datasources/prometheus.yml | Adds Prometheus as a Grafana datasource     |
+| monitoring/grafana/provisioning/dashboards/dashboard.yml   | Tells Grafana where to load dashboards from |
+| monitoring/grafana/dashboards/node-dashboard.json          | Dashboard for CPU, memory, and disk usage   |
 
 Dashboard name:
 

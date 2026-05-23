@@ -35,11 +35,11 @@ The project creates a small but real infrastructure environment on a local machi
 
 CoreX-Lite creates three Ubuntu 24.04 virtual machines:
 
-| VM | Role | IP |
-|---|---|---|
+| VM           | Role                                            | IP              |
+| ------------ | ----------------------------------------------- | --------------- |
 | `monitoring` | Prometheus, Grafana, Node Exporter, Docker, UFW | `192.168.56.10` |
-| `worker1` | Node Exporter, Docker, UFW | `192.168.56.11` |
-| `worker2` | Node Exporter, Docker, UFW | `192.168.56.12` |
+| `worker1`    | Node Exporter, Docker, UFW                      | `192.168.56.11` |
+| `worker2`    | Node Exporter, Docker, UFW                      | `192.168.56.12` |
 
 The worker VMs run Node Exporter, Docker, and UFW.
 
@@ -49,11 +49,13 @@ Prometheus runs on the monitoring VM and scrapes Node Exporter metrics from all 
 
 ## Architecture
 
+![CoreX-Lite Architecture](docs/images/architecture-diagram.png)
+
 Detailed architecture documentation is available here: [docs/architecture.md](docs/architecture.md)
 
 **High-level flow:**
 
-```text
+````text
 Vagrant creates 3 Ubuntu VMs
         │
         ▼
@@ -358,3 +360,4 @@ CoreX-Lite is a local infrastructure monitoring lab.
 It uses Vagrant and VirtualBox to create three Ubuntu VMs. Ansible configures the servers over SSH. Docker Compose runs Prometheus and Grafana on the monitoring VM. Node Exporter exposes Linux metrics on all VMs. Prometheus scrapes those metrics, and Grafana displays CPU, memory, and disk usage in a provisioned dashboard.
 
 The project focuses on practical DevOps fundamentals: Linux, networking, automation, containers, monitoring, firewalling, troubleshooting, Git workflow, and CI validation.
+````
